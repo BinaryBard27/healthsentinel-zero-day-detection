@@ -1,96 +1,41 @@
-# Phishing Attack Simulation Guide
+HealthSentinel (MedGuard)
 
-## Overview
-This project provides tools and documentation for running legitimate phishing attack simulations for security awareness training and testing purposes.
+An AI-based security platform for hospitals. It watches user and network behaviour to catch insider threats and zero-day attacks against electronic health records (EHR), and it explains each alert.
 
-**⚠️ IMPORTANT: Only use these tools for authorized security testing and training within your own organization or with explicit written permission.**
+Final-year B.E. project (team of four), Fr. Conceicao Rodrigues College of Engineering, 2026. The app was first called MedGuard; the college later renamed the project HealthSentinel.
 
-## What is Phishing Simulation?
-Phishing simulation is a security awareness training technique where organizations send simulated phishing emails to employees to:
-- Test security awareness
-- Train employees to recognize phishing attempts
-- Measure the effectiveness of security training programs
-- Identify areas that need improvement
+Partial upload. The full project, including trained model weights and datasets, was submitted as a research project and is not all public. This repository holds the main source code.
 
-## Legal and Ethical Considerations
-- ✅ **DO**: Use only on systems you own or have explicit written permission to test
-- ✅ **DO**: Obtain proper authorization before running simulations
-- ✅ **DO**: Use for legitimate security awareness training
-- ❌ **DON'T**: Use against systems you don't own or have permission to test
-- ❌ **DON'T**: Use for malicious purposes
-- ❌ **DON'T**: Violate any laws or regulations
+What it does
+Layer	What it does	Where in this repo
+Detection	Insider-threat detection with an LSTM autoencoder plus Isolation Forest (hybrid, with confidence scores); role-based and behavioural detectors	HealthSentinel/src/
+AI backend	FastAPI service exposing the models: ransomware, phishing, SQL injection and insider-threat checks, SHAP explanations, risk decisions, live attack simulation	HealthSentinel/ai_backend/ai_server.py
+Data pipeline	osquery configs, log aggregation, and synthetic and realistic behaviour-data generators for training	HealthSentinel/osquery/
+Prevention	Zero-trust zone controller (micro-segmentation)	HealthSentinel/zerotrust/
+Privacy	PHI redaction, data masking and a secured EHR database layer	HealthSentinel/dlp/, HealthSentinel/ehr/
+Deception	Honeypot services (web, SQL), with Docker setup	HealthSentinel/honeypots/
+Research	Federated-learning prototype (server, client, model)	HealthSentinel/federated_learning/
+Validation	Attack simulations: SQL injection, phishing, ransomware, insider threat	HealthSentinel_Attacks/attacks/
+Dashboard	React + Vite web app, and a standalone HTML dashboard	web/, HealthSentinel/web-dashboard/
+Run the AI backend
+bash
+pip install -r HealthSentinel/ai_backend/requirements.txt
+cd HealthSentinel/ai_backend
+python ai_server.py   # API on http://localhost:8000, docs at /docs
 
-## Tools and Methods
+Some endpoints need the trained model files, which are not in this repository. Where a model is missing, the server falls back to simpler logic.
 
-### 1. Commercial Phishing Simulation Platforms
-- **KnowBe4**: Enterprise-grade platform with templates and analytics
-- **Proofpoint Security Awareness**: Comprehensive training and simulation
-- **Gophish**: Open-source phishing framework
-- **Microsoft Defender for Office 365**: Built-in simulation capabilities
+Run the web dashboard
+bash
+cd web
+npm install
+npm run dev
+Stack
 
-### 2. Open-Source Tools
+Python, FastAPI, PyTorch (LSTM autoencoder), scikit-learn (Isolation Forest), XGBoost, LightGBM, Transformers, SHAP, osquery, Docker, React, Vite, TypeScript.
 
-#### Gophish
-- **Website**: https://getgophish.com/
-- **GitHub**: https://github.com/gophish/gophish
-- **Features**: 
-  - Email campaign management
-  - Landing page builder
-  - Results tracking
-  - User-friendly web interface
+My role
 
-#### Social Engineering Toolkit (SET)
-- **Website**: https://github.com/trustedsec/social-engineer-toolkit
-- **Features**: Multiple attack vectors including phishing
+Team of four. I built about 95% of it: data collection, cleaning and visualisation; training both backend models; the FastAPI backend; and connecting the frontend to the backend.
 
-### 3. Custom Python Scripts
-This repository includes a basic Python-based phishing simulation framework.
-
-## Setup Instructions
-
-### Prerequisites
-- Python 3.7+
-- SMTP server access (for sending emails)
-- Web server (for hosting landing pages)
-
-### Installation
-```bash
-pip install -r requirements.txt
-```
-
-## Usage
-
-### Basic Email Simulation
-```bash
-python phishing_simulator.py --help
-```
-
-### Creating Campaigns
-1. Edit `templates/` directory with your email templates
-2. Configure `config.json` with your SMTP settings
-3. Run the simulation script
-
-## Best Practices
-1. **Start Small**: Begin with a small group before company-wide campaigns
-2. **Educate First**: Provide security training before running simulations
-3. **Provide Feedback**: Give immediate feedback when users click links
-4. **Track Metrics**: Monitor click rates, report rates, and improvement over time
-5. **Follow Up**: Provide additional training for users who fall for simulations
-6. **Document Everything**: Keep records of authorization and results
-
-## Reporting
-After running simulations, document:
-- Number of emails sent
-- Click-through rates
-- Users who reported suspicious emails
-- Training needs identified
-- Improvement over time
-
-## Resources
-- [NIST Cybersecurity Framework](https://www.nist.gov/cyberframework)
-- [OWASP Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)
-- [SANS Security Awareness](https://www.sans.org/security-awareness-training/)
-
-## Disclaimer
-This tool is for authorized security testing and educational purposes only. Unauthorized use of phishing techniques is illegal and unethical. Users are solely responsible for ensuring they have proper authorization before using these tools.
-
+More detail: HealthSentinel/FINAL_REPORT.md, HealthSentinel/INTEGRATION_GUIDE.md, HealthSentinel/README_LSTM_AUTOENCODER.md.
